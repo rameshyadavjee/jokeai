@@ -1,0 +1,35 @@
+// Update navItems in components/layout/Sidebar.tsx
+// Replace the existing navItems array with this:
+
+const navItems = [
+  {
+    section: 'MAIN',
+    links: [
+      { href: '/dashboard',              label: 'Dashboard',      icon: HomeIcon     },
+      { href: '/dashboard/generate',     label: 'Generate Joke',  icon: SparkleIcon  },
+      { href: '/dashboard/my-videos',    label: 'My Videos',      icon: VideoIcon    },
+      { href: '/dashboard/analytics',    label: 'Analytics',      icon: ChartIcon    },
+    ],
+  },
+  {
+    section: 'ACCOUNT',
+    links: [
+      { href: '/dashboard/profile',      label: 'My Profile',     icon: UserIcon     },  // ← NEW
+      { href: '/dashboard/subscription', label: 'Subscription',   icon: CardIcon     },
+      { href: '/dashboard/settings',     label: 'Settings',       icon: SettingsIcon },
+      { href: '/dashboard/help',         label: 'Help & Support', icon: HelpIcon     },
+    ],
+  },
+]
+
+// Also add this UserIcon function at the bottom of Sidebar.tsx
+// alongside the other icon functions:
+
+function UserIcon({ className }: { className?: string }) {
+  return (
+    <svg className={className} viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.8">
+      <path d="M20 21v-2a4 4 0 00-4-4H8a4 4 0 00-4 4v2"/>
+      <circle cx="12" cy="7" r="4"/>
+    </svg>
+  )
+}
